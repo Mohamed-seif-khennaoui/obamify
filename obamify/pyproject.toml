@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obamify"
+version = "0.1.0"
+description = "Turn any picture into Obama by rearranging its pixels with an evolutionary algorithm."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "pillow>=9.0"]
+
+[project.optional-dependencies]
+docs = ["sphinx>=7", "furo"]
+
+[project.scripts]
+obamify = "obamify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+obamify = ["data/*.png"]
